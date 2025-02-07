@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>NodeJS Publisher</h1>
+    <form action="/publish" method="post">
+        <input type="text" name="message" id="message">
+        <button type="submit">Publish</button>
+    </form>
+    <h2>Messages</h2>
+    <ul id="messages"></ul>
+    <script>
+        const messages = document.getElementById('messages');
+        const socket = new WebSocket('ws://localhost:3000');
+        socket.onmessage = function (event) {
+            const li = document.createElement('li');
+            li.innerText = event.data;
+            messages.appendChild(li);
+        };
+    </script>
+</body>
+
+</html>

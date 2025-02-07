@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="<%= article.LanguageCode %>">
+
+<head>
+    <title>
+        <%= article.Title %>
+    </title>
+
+    <meta name="og:title" content="<%= article.Title %>" />
+    <meta name="og:url" content="<%= article.UrlPath %>" />
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="<%= article.BannerImage %>" />
+    <meta property="article:modified_time" content="<%= article.Updated %>">
+    <meta name="cwps-meta-path-url" content="<%= article.UrlPath %>" />
+    <meta name="cwps-meta-path-updated" content="<%= article.Updated %>" />
+    <meta name="cwps-meta-author-info" content="<%= article.AuthorInfo %>" />
+
+    <% if (article.Layout && article.Layout.Head) { %>
+        <%- article.Layout.Head %>
+            <% } %>
+
+                <% if (article.HeadJavaScript) { %>
+                    <%- article.HeadJavaScript %>
+                        <% } %>
+
+                            <script async src="//cdn.embedly.com/widgets/platform.js" charset="UTF-8"></script>
+</head>
+
+<body>
+    <% if (article.Layout && article.Layout.HtmlHeader) { %>
+        <%- article.Layout.HtmlHeader %>
+            <% } %>
+
+                <%- article.Content %> <!-- THIS FIXES RAW HTML RENDERING -->
+
+                    <% if (article.Layout && article.Layout.FooterHtmlContent) { %>
+                        <%- article.Layout.FooterHtmlContent %>
+                            <% } %>
+
+                                <% if (article.FooterJavaScript) { %>
+                                    <%- article.FooterJavaScript %>
+                                        <% } %>
+</body>
+
+</html>
